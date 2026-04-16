@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Molecular Dynamics Simulation Protocol",
+    "date": "2025-01",
+    "description": "MD simulation protocol for PRMT1 structural analysis. (with DUAN LIAN)",
+    "file": "Molecular_Dynamics_Simulation_Protocol.md"
+  },
+  {
+    "title": "PRMT1 Sequence Design and Screening: Round 1",
+    "date": "2025-08",
+    "description": "Methods and materials for the first round of PRMT1 computational sequence design and screening workflow.",
+    "file": "Design_Round_1_EN.md"
+  },
+  {
+    "title": "Round 2 Design Strategy Optimization",
+    "date": "2026-02",
+    "description": "Second-round computational design strategy improvements for PRMT1 protein engineering.",
+    "file": "Improvement_of_ProteinDesign_EN.md"
+  }
+]

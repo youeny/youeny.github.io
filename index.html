@@ -80,6 +80,450 @@
         font-size: 0.9rem;
         letter-spacing: 0.08em;
       }
+
+      /* ================================================================
+         Overlay
+      ================================================================ */
+      #overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        display: none;
+        background: rgba(10, 8, 20, 0.45);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+      }
+
+      /* ================================================================
+         Modal 通用
+      ================================================================ */
+      .modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 300;
+        display: none;
+
+        width: 90%;
+        max-width: 700px;
+        padding: 36px 32px 32px;
+        border-radius: 20px;
+
+        background: #16102a;
+        border: 3px solid #5a3f8a;
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.6);
+
+        font-family: 'Georgia', serif;
+        color: #e0d0f5;
+      }
+
+      /* 标题胶囊 */
+      .modal-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 48px;
+        border-radius: 999px;
+        background: #2e1f55;
+        border: 2px solid #5a3f8a;
+        color: #cbb8f0;
+        font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+        letter-spacing: 0.06em;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+      }
+
+      /* 可滚动内容区 */
+      .modal-content {
+        max-height: 55vh;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .modal-content-inner {
+        height: 100%;
+        max-height: 55vh;
+        overflow-y: auto;
+        padding-right: 10px;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+      }
+
+      .modal-content-inner::-webkit-scrollbar { width: 6px; }
+      .modal-content-inner::-webkit-scrollbar-track {
+        background: rgba(90, 63, 138, 0.15);
+        border-radius: 4px;
+      }
+      .modal-content-inner::-webkit-scrollbar-thumb {
+        background: #5a3f8a;
+        border-radius: 4px;
+      }
+
+      .modal-content-inner p,
+      .modal-content-inner li {
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #d4c4ee;
+        margin-bottom: 12px;
+      }
+
+      .modal-content-inner h2 {
+        font-size: 1.15rem;
+        color: #cbb8f0;
+        margin: 20px 0 8px;
+        border-bottom: 1px solid rgba(90,63,138,0.4);
+        padding-bottom: 4px;
+      }
+
+      /* 关闭按钮 */
+      .modal-close {
+        position: absolute;
+        top: -22px;
+        left: -22px;
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #5a3f8a;
+        background: #2e1f55;
+        border-radius: 14px;
+        cursor: pointer;
+        transform: rotate(-15deg);
+        transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+      }
+
+      .modal-close:hover {
+        transform: rotate(45deg) scale(1.25);
+      }
+
+      .modal-close svg {
+        width: 22px;
+        height: 22px;
+        color: #9b7fd4;
+      }
+
+      /* ---- Projects modal 青蓝色调 ---- */
+      #modal-projects {
+        background: #0e1e2a;
+        border-color: #2a7fa0;
+      }
+      #modal-projects .modal-title {
+        background: #112a3a;
+        border-color: #2a7fa0;
+        color: #90d4f0;
+      }
+      #modal-projects .modal-close {
+        border-color: #2a7fa0;
+        background: #112a3a;
+      }
+      #modal-projects .modal-close svg { color: #5bbfe0; }
+      #modal-projects .modal-content-inner h1 { color: #90d4f0; border-color: rgba(42,127,160,0.4); }
+      #modal-projects .modal-content-inner h2 { color: #70c0e0; }
+      #modal-projects .modal-content-inner h3 { color: #55b0d0; }
+      #modal-projects .modal-content-inner p,
+      #modal-projects .modal-content-inner li { color: #b8dff0; }
+      #modal-projects .modal-content-inner strong { color: #d0eef8; }
+      #modal-projects .modal-content-inner a { color: #5bbfe0; }
+      #modal-projects .modal-content-inner code {
+        background: rgba(42,127,160,0.2);
+        color: #90e4ff;
+      }
+      #modal-projects .modal-content-inner hr { border-color: rgba(42,127,160,0.35); }
+      #modal-projects .modal-content-inner::-webkit-scrollbar-track { background: rgba(42,127,160,0.1); }
+      #modal-projects .modal-content-inner::-webkit-scrollbar-thumb { background: #2a7fa0; }
+
+      /* ---- Blogs modal 黑底 ---- */
+      #modal-blogs {
+        background: #0a0a0a;
+        border-color: #333;
+      }
+      #modal-blogs .modal-title {
+        background: #141414;
+        border-color: #444;
+        color: #e0e0e0;
+      }
+      #modal-blogs .modal-close {
+        border-color: #444;
+        background: #141414;
+      }
+      #modal-blogs .modal-close svg { color: #aaa; }
+
+      /* 博客列表 */
+      .blog-list { display: flex; flex-direction: column; gap: 14px; }
+
+      .blog-card {
+        padding: 16px 18px;
+        border-radius: 12px;
+        border: 1px solid #2a2a2a;
+        background: #111;
+        cursor: pointer;
+        transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      }
+      .blog-card:hover {
+        background: #1a1a1a;
+        border-color: #555;
+        transform: translateX(4px);
+      }
+      .blog-card-title {
+        font-size: 1.25rem;
+        color: #e8e8e8;
+        margin-bottom: 6px;
+        font-family: 'Georgia', serif;
+      }
+      .blog-card-meta {
+        font-size: 0.85rem;
+        color: #666;
+        margin-bottom: 6px;
+        font-family: monospace;
+        letter-spacing: 0.06em;
+      }
+      .blog-card-desc {
+        font-size: 1rem;
+        color: #999;
+        line-height: 1.6;
+      }
+
+      /* 详情页返回按钮 */
+      .blog-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 18px;
+        margin-bottom: 18px;
+        border-radius: 8px;
+        border: 1px solid #444;
+        background: transparent;
+        color: #aaa;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+        font-family: 'Georgia', serif;
+      }
+      .blog-back:hover { background: #1a1a1a; color: #e0e0e0; }
+
+      /* 详情页 markdown */
+      #modal-blogs .blog-detail h1 { font-size: 2.4rem; color: #e8e8e8; border-color: #2a2a2a; }
+      #modal-blogs .blog-detail h2 { font-size: 1.9rem; color: #d0d0d0; }
+      #modal-blogs .blog-detail h3 { font-size: 1.6rem; color: #bbbbbb; }
+      #modal-blogs .blog-detail p,
+      #modal-blogs .blog-detail li  { font-size: 1.4rem; color: #aaaaaa; line-height: 1.85; }
+      #modal-blogs .blog-detail strong { color: #e8e8e8; }
+      #modal-blogs .blog-detail a  { color: #888; }
+      #modal-blogs .blog-detail code { background: #1a1a1a; color: #ccc; border: 1px solid #333; }
+      #modal-blogs .blog-detail hr  { border-color: #222; }
+      #modal-blogs .blog-detail img { border-color: #2a2a2a; }
+      #modal-blogs .modal-content-inner::-webkit-scrollbar-track { background: #111; }
+      #modal-blogs .modal-content-inner::-webkit-scrollbar-thumb { background: #333; }
+
+      /* ---- Basketball modal ---- */
+      #modal-basketball {
+        background: #0a0a0a;
+        border-color: #c85a00;
+        max-width: 520px;
+        padding: 20px;
+      }
+      #modal-basketball .modal-title {
+        background: #1a0e00;
+        border-color: #c85a00;
+        color: #f0a060;
+      }
+      #modal-basketball .modal-close {
+        border-color: #c85a00;
+        background: #1a0e00;
+      }
+      #modal-basketball .modal-close svg { color: #f0803a; }
+
+      .basketball-img-wrapper {
+        margin-top: 8px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 3px solid #c85a00;
+        box-shadow: 0 4px 24px rgba(200, 90, 0, 0.3);
+      }
+      .basketball-img-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* ---- Nintendo Switch modal ---- */
+      #modal-nswitch {
+        background: #141414;
+        border-color: #e4000f;
+        max-width: 520px;
+        padding: 20px;
+      }
+      #modal-nswitch .modal-title {
+        background: #1f0002;
+        border-color: #e4000f;
+        color: #ff6060;
+        letter-spacing: 0.12em;
+      }
+      #modal-nswitch .modal-close {
+        border-color: #e4000f;
+        background: #1f0002;
+      }
+      #modal-nswitch .modal-close svg { color: #ff4040; }
+
+      .nswitch-img-wrapper {
+        margin-top: 8px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 3px solid #e4000f;
+        box-shadow: 0 4px 28px rgba(228, 0, 15, 0.35);
+      }
+      .nswitch-img-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* ---- 6NT2 modal ---- */
+      #modal-6nt2 {
+        background: #090d14;
+        border-color: #2a5fa0;
+        max-width: 520px;
+        padding: 20px;
+      }
+      #modal-6nt2 .modal-title {
+        background: #0a1628;
+        border-color: #2a5fa0;
+        color: #7ab8f0;
+      }
+      #modal-6nt2 .modal-close {
+        border-color: #2a5fa0;
+        background: #0a1628;
+      }
+      #modal-6nt2 .modal-close svg { color: #5a9ae0; }
+
+      .nt2-img-wrapper {
+        margin-top: 8px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 3px solid #2a5fa0;
+        box-shadow: 0 4px 28px rgba(42, 95, 160, 0.4);
+      }
+      .nt2-img-wrapper img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      /* ---- Kirin modal 橙色调 ---- */
+      #modal-kirin {
+        background: #140a00;
+        border-color: #c86000;
+      }
+      #modal-kirin .modal-title {
+        background: #1f1000;
+        border-color: #c86000;
+        color: #f0a040;
+      }
+      #modal-kirin .modal-close {
+        border-color: #c86000;
+        background: #1f1000;
+      }
+      #modal-kirin .modal-close svg { color: #f08030; }
+      #modal-kirin .modal-content-inner h1 { color: #f0a040; border-color: rgba(200,96,0,0.4); }
+      #modal-kirin .modal-content-inner h2 { color: #e08830; }
+      #modal-kirin .modal-content-inner h3 { color: #d07020; }
+      #modal-kirin .modal-content-inner p,
+      #modal-kirin .modal-content-inner li  { color: #d4b090; }
+      #modal-kirin .modal-content-inner strong { color: #f0c880; }
+      #modal-kirin .modal-content-inner a  { color: #f08030; }
+      #modal-kirin .modal-content-inner code { background: rgba(200,96,0,0.2); color: #ffc870; }
+      #modal-kirin .modal-content-inner hr  { border-color: rgba(200,96,0,0.35); }
+      #modal-kirin .modal-content-inner img { border-color: rgba(200,96,0,0.4); }
+      #modal-kirin .modal-content-inner::-webkit-scrollbar-track { background: rgba(200,96,0,0.1); }
+      #modal-kirin .modal-content-inner::-webkit-scrollbar-thumb { background: #c86000; }
+
+      /* ---- Markdown 渲染样式 ---- */
+      .modal-content-inner h1 {
+        font-size: 2.4rem;
+        color: #cbb8f0;
+        margin: 0 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid rgba(90,63,138,0.4);
+      }
+
+      .modal-content-inner h2 {
+        font-size: 1.9rem;
+        color: #b8a0e8;
+        margin: 20px 0 8px;
+      }
+
+      .modal-content-inner h3 {
+        font-size: 1.6rem;
+        color: #a990dc;
+        margin: 14px 0 6px;
+      }
+
+      .modal-content-inner p {
+        font-size: 1.4rem;
+        line-height: 1.9;
+        color: #d4c4ee;
+        margin-bottom: 10px;
+      }
+
+      .modal-content-inner ul,
+      .modal-content-inner ol {
+        padding-left: 1.4rem;
+        margin-bottom: 12px;
+      }
+
+      .modal-content-inner li {
+        font-size: 1.4rem;
+        line-height: 1.85;
+        color: #d4c4ee;
+        margin-bottom: 6px;
+      }
+
+      .modal-content-inner a {
+        color: #9b7fd4;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .modal-content-inner a:hover {
+        color: #cbb8f0;
+      }
+
+      .modal-content-inner strong {
+        color: #e0d0f5;
+        font-weight: bold;
+      }
+
+      .modal-content-inner em {
+        color: #c4b0e8;
+        font-style: italic;
+      }
+
+      .modal-content-inner code {
+        background: rgba(90,63,138,0.25);
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.88rem;
+        color: #d4b8ff;
+      }
+
+      .modal-content-inner hr {
+        border: none;
+        border-top: 1px solid rgba(90,63,138,0.35);
+        margin: 16px 0;
+      }
+
+      .modal-content-inner img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        margin: 10px 0;
+        object-fit: cover;
+        border: 2px solid rgba(90,63,138,0.4);
+      }
     </style>
   </head>
   <body>
@@ -89,6 +533,109 @@
       <h1>Welcome to Yao's home~</h1>
       <button id="enter-btn" disabled>Loading...</button>
       <p id="loading-text">preparing the scene</p>
+    </div>
+
+    <!-- 遮罩层 -->
+    <div id="overlay"></div>
+
+    <!-- About Me Modal -->
+    <div class="modal" id="modal-about">
+      <button class="modal-close" id="close-about">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ About Me ~</h1>
+      <div class="modal-content">
+        <div class="modal-content-inner">
+          <!-- 内容留空，待填写 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects Modal -->
+    <div class="modal" id="modal-projects">
+      <button class="modal-close" id="close-projects">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ Projects ~</h1>
+      <div class="modal-content">
+        <div class="modal-content-inner"></div>
+      </div>
+    </div>
+
+    <!-- Blogs Modal -->
+    <div class="modal" id="modal-blogs">
+      <button class="modal-close" id="close-blogs">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title" id="blogs-title">~ Blogs ~</h1>
+      <div class="modal-content">
+        <div class="modal-content-inner" id="blogs-body"></div>
+      </div>
+    </div>
+
+    <!-- Basketball Modal -->
+    <div class="modal" id="modal-basketball">
+      <button class="modal-close" id="close-basketball">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ Basketball ~</h1>
+      <div class="basketball-img-wrapper">
+        <img src="/pictures/basketball.jpg" alt="Basketball" />
+      </div>
+    </div>
+
+    <!-- Nintendo Switch Modal -->
+    <div class="modal" id="modal-nswitch">
+      <button class="modal-close" id="close-nswitch">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ Game ~</h1>
+      <div class="nswitch-img-wrapper">
+        <img src="/pictures/nswitch.jpg" alt="Nintendo Switch" />
+      </div>
+    </div>
+
+    <!-- 6NT2 Modal -->
+    <div class="modal" id="modal-6nt2">
+      <button class="modal-close" id="close-6nt2">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ Protein Structure ~</h1>
+      <div class="nt2-img-wrapper">
+        <img src="/pictures/6NT2.jpg" alt="6NT2" />
+      </div>
+    </div>
+
+    <!-- Kirin Modal -->
+    <div class="modal" id="modal-kirin">
+      <button class="modal-close" id="close-kirin">
+        <svg viewBox="0 0 98 96" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(-0.6968 0.7172 0.7172 0.6968 83.17 0)" fill="currentColor"/>
+          <rect width="115.92" height="17.889" rx="8.94" transform="matrix(0.7341 0.6791 0.6791 -0.7341 0 13.13)" fill="currentColor"/>
+        </svg>
+      </button>
+      <h1 class="modal-title">~ Kyowa Kirin ~</h1>
+      <div class="modal-content">
+        <div class="modal-content-inner"></div>
+      </div>
     </div>
 
     <!-- Three.js 渲染画布 -->
