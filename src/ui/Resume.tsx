@@ -64,7 +64,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         role: '**研究之外，也挺忙。**',
         groups: [
           {
-            heading: '🎮 游戏',
+            heading: '游戏',
             items: [
               '**怪物猎人｜系列 2000h+**',
               '**街霸 6｜钻石段位**',
@@ -72,20 +72,23 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
             ],
           },
           {
-            heading: '🤖 BANDAI 的玩具',
+            heading: 'BANDAI 的玩具',
             items: ['**高达 / S.H.Figuarts / 奥特曼 …**', '好玩的理财产品（万达xxx退钱！）'],
           },
           {
-            heading: '🧊 3D Modeling',
+            heading: '3D Modeling',
             items: ['**Blender / DAZ 3D**', '为了提高我为数不多的想象力...'],
           },
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：第三段经历',
-        role: 'TODO：职位',
-        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+        period: '',
+        place: 'TODO：这一条的标题',
+        groups: [
+          { heading: '钢琴', items: ['从幼儿园开始，会弹一点。'] },
+          { heading: '篮球', items: ['会打一点。'] },
+          { heading: '开车旅行', items: ['最近老婆的家人来日本，开车带大家去了京都和琵琶湖。'] },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -125,7 +128,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         role: '**Somehow, I stay pretty busy outside the lab too.**',
         groups: [
           {
-            heading: '🎮 Gaming',
+            heading: 'Gaming',
             items: [
               '**Monster Hunter｜2,000+ hours across the series**',
               '**Street Fighter 6｜Diamond**',
@@ -134,20 +137,23 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
             ],
           },
           {
-            heading: '🤖 BANDAI Toys',
+            heading: 'BANDAI Toys',
             items: ['**Gundam / S.H.Figuarts / Ultraman …**', 'A playable investment.'],
           },
           {
-            heading: '🧊 3D Modeling',
+            heading: '3D Modeling',
             items: ['**Blender / DAZ 3D**', 'Making things is fun！'],
           },
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO: employer #3',
-        role: 'TODO: role',
-        points: ['TODO: what you did', 'TODO: notable clients / projects', 'TODO: scope of work'],
+        period: '',
+        place: 'TODO: title for this entry',
+        groups: [
+          { heading: 'Piano', items: ['Since kindergarten. I can play a little.'] },
+          { heading: 'Basketball', items: ['I can play a little.'] },
+          { heading: 'Road Trip', items: ["Recently, my wife's family visited Japan, so we took a road trip to Kyoto and Lake Biwa."] },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -187,7 +193,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         role: '**研究以外も、けっこう忙しい。**',
         groups: [
           {
-            heading: '🎮 ゲーム',
+            heading: 'ゲーム',
             items: [
               '**モンスターハンター｜シリーズ 2,000時間+**',
               '**ストリートファイター6｜ダイヤモンド**',
@@ -196,20 +202,23 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
             ],
           },
           {
-            heading: '🤖 BANDAIのおもちゃ',
+            heading: 'BANDAIのおもちゃ',
             items: ['**ガンダム / S.H.Figuarts / ウルトラマン …**', '遊べる投資商品'],
           },
           {
-            heading: '🧊 3D Modeling',
+            heading: '3D Modeling',
             items: ['**Blender / DAZ 3D**', 'モノづくりが楽しい！'],
           },
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：経歴3',
-        role: 'TODO：役職',
-        points: ['TODO：担当業務', 'TODO：主なクライアント/プロジェクト', 'TODO：担当範囲'],
+        period: '',
+        place: 'TODO：このエントリーのタイトル',
+        groups: [
+          { heading: 'ピアノ', items: ['幼稚園から。少しだけ弾けます。'] },
+          { heading: 'バスケ', items: ['少しだけできます。'] },
+          { heading: 'ドライブ', items: ['最近、妻の家族が日本に来たので、みんなで京都・琵琶湖までドライブ。'] },
+        ],
       },
       {
         period: 'TODO – TODO',
