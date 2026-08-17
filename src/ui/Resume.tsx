@@ -83,7 +83,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       },
       {
         period: '',
-        place: 'TODO：这一条的标题',
+        place: '',
         groups: [
           { heading: '钢琴', items: ['从幼儿园开始，会弹一点。'] },
           { heading: '篮球', items: ['会打一点。'] },
@@ -91,9 +91,13 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：第四段经历',
-        role: 'TODO：职位',
+        period: '',
+        place: '从 Wet，到 Data，再到 Design',
+        groups: [
+          { heading: 'Wet Lab', items: ['细胞、小鼠实验，以及各种分子生物学分析。'] },
+          { heading: 'Bioinformatics', items: ['用 RNA-seq 从大数据里寻找线索。'] },
+          { heading: 'Protein Design', items: ['尝试用计算和 AI 设计、优化蛋白质。'] },
+        ],
       },
       {
         period: 'TODO – 至今',
@@ -148,7 +152,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       },
       {
         period: '',
-        place: 'TODO: title for this entry',
+        place: '',
         groups: [
           { heading: 'Piano', items: ['Since kindergarten. I can play a little.'] },
           { heading: 'Basketball', items: ['I can play a little.'] },
@@ -156,9 +160,13 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO: employer #4',
-        role: 'TODO: role',
+        period: '',
+        place: 'From Wet to Data, and then to Design',
+        groups: [
+          { heading: 'Wet Lab', items: ['Cell-based assays, mouse experiments, and molecular biology.'] },
+          { heading: 'Bioinformatics', items: ['Using RNA-seq to find clues hidden in the data.'] },
+          { heading: 'Protein Design', items: ['Exploring protein design and optimization with computation and AI.'] },
+        ],
       },
       {
         period: 'TODO – Now',
@@ -213,7 +221,7 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       },
       {
         period: '',
-        place: 'TODO：このエントリーのタイトル',
+        place: '',
         groups: [
           { heading: 'ピアノ', items: ['幼稚園から。少しだけ弾けます。'] },
           { heading: 'バスケ', items: ['少しだけできます。'] },
@@ -221,9 +229,13 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：経歴4',
-        role: 'TODO：役職',
+        period: '',
+        place: 'WetからDataへ、そしてDesignへ',
+        groups: [
+          { heading: 'Wet Lab', items: ['マウス実験を中心に、分子生物学的な解析。'] },
+          { heading: 'Bioinformatics', items: ['RNA-seqを使って、データからヒントを探す。'] },
+          { heading: 'Protein Design', items: ['計算とAIを使って、タンパク質の設計・改良に挑戦。'] },
+        ],
       },
       {
         period: 'TODO – 現在',
@@ -321,14 +333,16 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
             {entry.period}
           </motion.div>
         )}
-        <motion.div className="tl-head" variants={itemV}>
-          {entry.logo && (
-            <span className="tl-logo-chip">
-              <img src={entry.logo.src} alt={entry.logo.alt} loading="lazy" />
-            </span>
-          )}
-          <h3 className="tl-place">{entry.place}</h3>
-        </motion.div>
+        {entry.place && (
+          <motion.div className="tl-head" variants={itemV}>
+            {entry.logo && (
+              <span className="tl-logo-chip">
+                <img src={entry.logo.src} alt={entry.logo.alt} loading="lazy" />
+              </span>
+            )}
+            <h3 className="tl-place">{entry.place}</h3>
+          </motion.div>
+        )}
         {entry.role && (
           <motion.div className="tl-role" variants={itemV}>
             {renderRich(entry.role)}
