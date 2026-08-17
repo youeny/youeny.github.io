@@ -27,15 +27,15 @@ const LANGS: Lang[] = ['zh', 'en', 'ja']
 
 const COPY: Record<Lang, { title: string; paragraphs: string[] }> = {
   zh: {
-    title: '关于【YY】',
+    title: '关于 «YY»',
     paragraphs: ['来自上海，现在在日本做创药研究。对生命科学一直保持好奇，喜欢动手做实验，也喜欢用计算寻找答案。'],
   },
   en: {
-    title: 'About YY',
+    title: 'About «YY»',
     paragraphs: ['Originally from Shanghai, I now work in drug discovery in Japan. Curious about life science, I enjoy exploring it through both experiments and computation.'],
   },
   ja: {
-    title: 'YYについて',
+    title: '«YY» について',
     paragraphs: ['上海出身で、現在は日本で創薬研究をしています。生命科学への好奇心を大切に、実験にも計算にも楽しく取り組んでいます。'],
   },
 }

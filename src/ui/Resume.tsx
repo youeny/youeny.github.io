@@ -3,6 +3,15 @@ import { SOCIAL_ICONS } from './SocialIcons'
 import { FOCUS_POINTS } from '../data/focusPoints'
 import type { Lang } from '../App'
 
+// 轻量 **粗体** 解析：履历文案是纯字符串数据，不走 markdown 渲染管线，
+// 但偶尔需要强调专有名词（校名/项目名），按 ** 成对切分即可，不需要引入完整 markdown。
+function renderRich(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g)
+  return parts.map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') ? <strong key={i}>{part.slice(2, -2)}</strong> : part
+  )
+}
+
 // TODO: 换成你自己的社交主页；id 需对应 SOCIAL_ICONS 里现成的图标（douyin/bilibili/xiaohongshu），
 // 没有匹配平台的话新增一个 Icon 组件到 SocialIcons.tsx 再在这里引用。
 const SOCIAL_LINKS: { id: keyof typeof SOCIAL_ICONS; label: string; href: string }[] = []
@@ -32,9 +41,22 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
     title: 'Résumé',
     entries: [
       {
-        period: 'TODO – TODO',
-        place: 'TODO：学校 / 第一段经历',
-        role: 'TODO：学位或职位',
+        period: '1998 – 2026',
+        place: '从魔都，到田里',
+        groups: [
+          {
+            heading: '1998–2016 · 上海',
+            items: ['出生于上海，毕业于**上海市上海中学**。（其实是高中）'],
+          },
+          {
+            heading: '2016–2026 · つくば',
+            items: [
+              '来到筑波，一晃就是10年。',
+              '筑波大学 **生命环境学群 生物资源学类** 本科毕业，随后进入 **Human Biology 学位项目**，完成5年一贯制博士课程。',
+              '我爱筑波',
+            ],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -64,9 +86,21 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
     title: 'Résumé',
     entries: [
       {
-        period: 'TODO – TODO',
-        place: 'TODO: school / employer #1',
-        role: 'TODO: degree or role',
+        period: '1998 – 2026',
+        place: 'From Skyscrapers to Rice Fields',
+        groups: [
+          {
+            heading: '1998–2016 · Shanghai',
+            items: ['Born and raised in Shanghai, I graduated from **Shanghai High School**.'],
+          },
+          {
+            heading: '2016–2026 · Tsukuba',
+            items: [
+              'I moved to Tsukuba for university—and somehow stayed for ten years.',
+              'I completed my undergraduate studies at the **University of Tsukuba**, followed by the **five-year doctoral program in Human Biology**.',
+            ],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -96,9 +130,21 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
     title: 'Résumé',
     entries: [
       {
-        period: 'TODO – TODO',
-        place: 'TODO：学校 / 経歴1',
-        role: 'TODO：学位・役職',
+        period: '1998 – 2026',
+        place: '摩天楼から、田んぼへ',
+        groups: [
+          {
+            heading: '1998–2016 · 上海',
+            items: ['上海生まれ。**上海市上海中学**を卒業しました。（実は高校です）'],
+          },
+          {
+            heading: '2016–2026 · つくば',
+            items: [
+              '大学進学をきっかけにつくばへ。気づけば10年間住んでいました。',
+              '筑波大学 **生命環境学群 生物資源学類**を卒業後、**ヒューマンバイオロジー学位プログラム**の5年一貫制博士課程を修了しました。',
+            ],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -164,7 +210,7 @@ function Group({ group }: { group: ResumeGroup }) {
       {group.items && (
         <ul className="tl-points">
           {group.items.map((it, i) => (
-            <li key={i}>{it}</li>
+            <li key={i}>{renderRich(it)}</li>
           ))}
         </ul>
       )}
@@ -227,7 +273,7 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
         {entry.points && (
           <motion.ul className="tl-points" variants={itemV}>
             {entry.points.map((p, i) => (
-              <li key={i}>{p}</li>
+              <li key={i}>{renderRich(p)}</li>
             ))}
           </motion.ul>
         )}
