@@ -59,10 +59,27 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：第二段经历',
-        role: 'TODO：职位',
-        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+        period: '',
+        place: '兴趣爱好',
+        role: '**研究之外，也挺忙。**',
+        groups: [
+          {
+            heading: '🎮 游戏',
+            items: [
+              '**怪物猎人｜系列 2000h+**',
+              '**街霸 6｜钻石段位**',
+              '最近年纪大了，在 **Pokémon Pokopia、たまごっち** 里疗养。',
+            ],
+          },
+          {
+            heading: '🤖 BANDAI 的玩具',
+            items: ['**高达 / S.H.Figuarts / 奥特曼 …**', '好玩的理财产品（万达xxx退钱！）'],
+          },
+          {
+            heading: '🧊 3D Modeling',
+            items: ['**Blender / DAZ 3D**', '为了提高我为数不多的想象力...'],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -103,10 +120,28 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO: employer #2',
-        role: 'TODO: role',
-        points: ['TODO: what you did', 'TODO: notable clients / projects', 'TODO: scope of work'],
+        period: '',
+        place: 'Hobbies',
+        role: '**Somehow, I stay pretty busy outside the lab too.**',
+        groups: [
+          {
+            heading: '🎮 Gaming',
+            items: [
+              '**Monster Hunter｜2,000+ hours across the series**',
+              '**Street Fighter 6｜Diamond**',
+              'I used to hunt monsters and fight people.',
+              'Now that I’m getting older, I’ve started recovering in cute worlds like **Pokémon Pokopia and Tamagotchi**.',
+            ],
+          },
+          {
+            heading: '🤖 BANDAI Toys',
+            items: ['**Gundam / S.H.Figuarts / Ultraman …**', 'A playable investment.'],
+          },
+          {
+            heading: '🧊 3D Modeling',
+            items: ['**Blender / DAZ 3D**', 'Making things is fun！'],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -147,10 +182,28 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – TODO',
-        place: 'TODO：経歴2',
-        role: 'TODO：役職',
-        points: ['TODO：担当業務', 'TODO：主なクライアント/プロジェクト', 'TODO：担当範囲'],
+        period: '',
+        place: '趣味',
+        role: '**研究以外も、けっこう忙しい。**',
+        groups: [
+          {
+            heading: '🎮 ゲーム',
+            items: [
+              '**モンスターハンター｜シリーズ 2,000時間+**',
+              '**ストリートファイター6｜ダイヤモンド**',
+              '昔は狩って、戦って。',
+              '最近は年齢のせいか、**Pokémon Pokopiaやたまごっち**のような、かわいい世界に癒やされています。',
+            ],
+          },
+          {
+            heading: '🤖 BANDAIのおもちゃ',
+            items: ['**ガンダム / S.H.Figuarts / ウルトラマン …**', '遊べる投資商品'],
+          },
+          {
+            heading: '🧊 3D Modeling',
+            items: ['**Blender / DAZ 3D**', 'モノづくりが楽しい！'],
+          },
+        ],
       },
       {
         period: 'TODO – TODO',
@@ -254,9 +307,11 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
           用普通 div（非 motion）：framer 变体经 React context 穿透它，叶子元素仍是
           tl-entry 的直接 stagger 子级，入场动画与包裹前完全一致。 */}
       <div className="tl-body">
-        <motion.div className="tl-period" variants={itemV}>
-          {entry.period}
-        </motion.div>
+        {entry.period && (
+          <motion.div className="tl-period" variants={itemV}>
+            {entry.period}
+          </motion.div>
+        )}
         <motion.div className="tl-head" variants={itemV}>
           {entry.logo && (
             <span className="tl-logo-chip">
@@ -267,7 +322,7 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
         </motion.div>
         {entry.role && (
           <motion.div className="tl-role" variants={itemV}>
-            {entry.role}
+            {renderRich(entry.role)}
           </motion.div>
         )}
         {entry.points && (
