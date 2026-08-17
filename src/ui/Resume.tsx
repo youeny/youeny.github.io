@@ -12,10 +12,6 @@ function renderRich(text: string) {
   )
 }
 
-// TODO: 换成你自己的社交主页；id 需对应 SOCIAL_ICONS 里现成的图标（douyin/bilibili/xiaohongshu），
-// 没有匹配平台的话新增一个 Icon 组件到 SocialIcons.tsx 再在这里引用。
-const SOCIAL_LINKS: { id: keyof typeof SOCIAL_ICONS; label: string; href: string }[] = []
-
 // 履历数据（双语）。英文为译稿，可按需润色。
 interface ResumeGroup {
   heading?: string
@@ -100,9 +96,9 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – 至今',
-        place: 'TODO：第五段经历',
-        groups: [{ heading: 'TODO：项目名', sub: 'TODO：一句话描述', links: SOCIAL_LINKS }],
+        period: '',
+        place: '抗体，攀登中。',
+        points: ['之前几乎没有抗体研究经验。', '现在从零开始，一步一步往上爬。'],
       },
     ],
   },
@@ -169,9 +165,12 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – Now',
-        place: 'TODO: employer #5',
-        groups: [{ heading: 'TODO: project name', sub: 'TODO: one-line description', links: SOCIAL_LINKS }],
+        period: '',
+        place: 'Climbing into Antibodies',
+        points: [
+          'I started with almost no experience in antibody research.',
+          "Now I'm learning, one step at a time.",
+        ],
       },
     ],
   },
@@ -238,9 +237,9 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
         ],
       },
       {
-        period: 'TODO – 現在',
-        place: 'TODO：経歴5',
-        groups: [{ heading: 'TODO：プロジェクト名', sub: 'TODO：一言説明', links: SOCIAL_LINKS }],
+        period: '',
+        place: '抗体、登ってます。',
+        points: ['これまで抗体研究の経験はほぼゼロ。', 'ゼロから、一歩ずつ登っていきます。'],
       },
     ],
   },

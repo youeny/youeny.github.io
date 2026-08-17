@@ -1,11 +1,10 @@
-import { Suspense, useEffect, useRef, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { AnimatePresence, motion } from 'framer-motion'
 import * as THREE from 'three'
 import Scene from './scene/Scene'
 import NoiseOverlay from './ui/NoiseOverlay'
 import Resume from './ui/Resume'
-import Works from './ui/Works'
 import LoadingScreen from './ui/LoadingScreen'
 import { useStore } from './store'
 
@@ -184,7 +183,6 @@ export default function App() {
   }, [lang])
   const mode = useStore((s) => s.mode)
   const setMode = useStore((s) => s.setMode)
-  const worksRef = useRef<HTMLElement>(null)
 
   // 模式切换后滚动归零：story 的镜头映射是从 scrollY=0 起算的相对坐标，
   // 上一个态残留的滚动位置会让新内容一进来就对不上。
@@ -273,7 +271,10 @@ export default function App() {
                 <ScrollCue lang={lang} />
               </div>
               <Resume lang={lang} />
-              <Works lang={lang} innerRef={worksRef} />
+              {/* 履历滚完后的收尾：不做作品展示，但保留这个 wk-gallery 哨兵——
+                  Scene.tsx 靠它的 DOM 位置把镜头从最后一条履历拉回全身（focus-works），
+                  删掉这个 div 相机会卡在履历最后一帧，回不去全身姿态。 */}
+              <div className="wk-gallery" style={{ height: '100vh' }} aria-hidden="true" />
             </motion.div>
           )}
         </AnimatePresence>
