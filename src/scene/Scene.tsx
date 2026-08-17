@@ -161,6 +161,18 @@ function Man2({
       if (o.isMesh) {
         o.castShadow = true
         o.receiveShadow = true
+        // 贴纸贴片是透明背景 PNG，Blender 里导出成了 alpha blend（颜色透明但表面仍参与高光/环境反射），
+        // 亮处会透出整块矩形面片的光泽轮廓，阴影也按矩形面片投。改成 alpha cutout：
+        // 裁掉的像素直接不渲染，形状和阴影都会跟着贴图的透明通道走，而不是面片本身的矩形。
+        const mats = Array.isArray(o.material) ? o.material : [o.material]
+        mats.forEach((m: any) => {
+          if (m && m.transparent && m.map) {
+            m.transparent = false
+            m.depthWrite = true
+            m.alphaTest = 0.5
+            m.needsUpdate = true
+          }
+        })
       }
       if (o.isCamera) glbCam = o
       // 首页锚点：兼容旧名 focus-start 与 intro3d 统一命名 focus-0

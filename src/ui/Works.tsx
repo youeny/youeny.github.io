@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm'
 import rehypeRaw from 'rehype-raw'
 import { WORKS, SECTION_COVERS, type WorkListItem, type WorkSection, type WorksLang } from '../data/works'
 import { getWorkDoc } from '../data/workDocs'
+import type { Lang } from '../App'
 
 const EASE = [0.22, 1, 0.36, 1]
 
@@ -213,7 +214,7 @@ function WorkDetail({
   )
 }
 
-export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef: Ref<HTMLElement> }) {
+export default function Works({ lang, innerRef }: { lang: Lang; innerRef: Ref<HTMLElement> }) {
   const data = WORKS[lang]
   const sections = data.sections
   const count = sections.length

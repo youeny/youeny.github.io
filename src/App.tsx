@@ -22,18 +22,42 @@ function Backdrop() {
   )
 }
 
-type Lang = 'en' | 'zh'
+export type Lang = 'zh' | 'en' | 'ja'
+const LANGS: Lang[] = ['zh', 'en', 'ja']
 
-// TODO: 换成你自己的介绍文案
-const COPY = {
-  en: {
-    title: 'About [Your Name]',
-    paragraphs: ['TODO: a short first-person introduction.'],
-  },
+const COPY: Record<Lang, { title: string; paragraphs: string[] }> = {
   zh: {
-    title: '关于 [你的名字]',
-    paragraphs: ['TODO：一段第一人称的自我介绍。'],
+    title: '关于【YY】',
+    paragraphs: ['来自上海，现在在日本做创药研究。对生命科学一直保持好奇，喜欢动手做实验，也喜欢用计算寻找答案。'],
   },
+  en: {
+    title: 'About YY',
+    paragraphs: ['Originally from Shanghai, I now work in drug discovery in Japan. Curious about life science, I enjoy exploring it through both experiments and computation.'],
+  },
+  ja: {
+    title: 'YYについて',
+    paragraphs: ['上海出身で、現在は日本で創薬研究をしています。生命科学への好奇心を大切に、実験にも計算にも楽しく取り組んでいます。'],
+  },
+}
+
+// TODO: 头衔/所在地/标签还没定，name 先用 YY（跟 yydrawing/My Tools 的署名一致）
+const HERO_META: Record<Lang, { name: string; title: string; year: string; tags: string; basedIn: string }> = {
+  zh: { name: 'YY', title: 'TODO：头衔', year: 'Portfolio — 2026', tags: 'TODO · 标签 · 这里', basedIn: 'TODO：所在地' },
+  en: { name: 'YY', title: 'TODO: Your Title', year: 'Portfolio — 2026', tags: 'TODO · Tags · Here', basedIn: 'TODO: Based in ...' },
+  ja: { name: 'YY', title: 'TODO：肩書き', year: 'Portfolio — 2026', tags: 'TODO · タグ · ここ', basedIn: 'TODO：拠点' },
+}
+
+// 界面固定文案（非内容，跟组件走，三语都要有）
+const UI: Record<Lang, {
+  scroll: string
+  beginStory: string
+  enterHint: string
+  back: string
+  deploying: string
+}> = {
+  zh: { scroll: '向下滚动', beginStory: '我的标签', enterHint: '或按 Enter 键 ↵', back: '返回', deploying: '部署中' },
+  en: { scroll: 'SCROLL', beginStory: 'My Tags', enterHint: 'or press Enter ↵', back: 'Back', deploying: 'deploying' },
+  ja: { scroll: 'スクロール', beginStory: '私のタグ', enterHint: 'または Enter キー ↵', back: '戻る', deploying: '準備中' },
 }
 
 // My Room / My Tools：各自独立部署的项目，新标签页跳转，不并入这个 bundle。
@@ -43,7 +67,7 @@ const TOOLS_URL = 'https://youeny.github.io/tools/'
 function ScrollCue({ lang }: { lang: Lang }) {
   return (
     <div className="scroll-cue" aria-hidden="true">
-      <span className="scroll-cue-label">{lang === 'en' ? 'SCROLL' : '向下滚动'}</span>
+      <span className="scroll-cue-label">{UI[lang].scroll}</span>
       <span className="scroll-cue-track">
         <span className="scroll-cue-dot" />
       </span>
@@ -95,9 +119,9 @@ function Hub({
 
       <div className="hub-actions">
         <button className="hub-cta" onClick={onStartStory}>
-          {lang === 'en' ? 'Begin the story' : '开始故事'}
+          {UI[lang].beginStory}
         </button>
-        <span className="hub-cta-hint">{lang === 'en' ? 'or press Enter ↵' : '或按 Enter 键 ↵'}</span>
+        <span className="hub-cta-hint">{UI[lang].enterHint}</span>
 
         <div className="hub-links">
           <a className="hub-link" href={ROOM_URL} target="_blank" rel="noopener noreferrer">
@@ -109,7 +133,7 @@ function Hub({
             </a>
           ) : (
             <span className="hub-link is-disabled" aria-disabled="true">
-              My Tools <span className="hub-link-tag">{lang === 'en' ? 'deploying' : '部署中'}</span>
+              My Tools <span className="hub-link-tag">{UI[lang].deploying}</span>
             </span>
           )}
         </div>
@@ -122,21 +146,42 @@ function Hub({
 function BackButton({ lang, onBack }: { lang: Lang; onBack: () => void }) {
   return (
     <button className="back-btn" onClick={onBack}>
-      <span className="back-btn-arrow">←</span> {lang === 'en' ? 'Back' : '返回'}
+      <span className="back-btn-arrow">←</span> {UI[lang].back}
     </button>
   )
 }
 
-function LangToggle({ lang, onToggle }: { lang: Lang; onToggle: () => void }) {
+const LANG_LABEL: Record<Lang, string> = { zh: '中文', en: 'EN', ja: '日本語' }
+
+function LangSwitch({ lang, onSelect }: { lang: Lang; onSelect: (l: Lang) => void }) {
   return (
-    <button className="lang-toggle" onClick={onToggle} aria-label="切换语言 / Switch language">
-      {lang === 'en' ? '中文' : 'EN'}
-    </button>
+    <div className="lang-switch" role="group" aria-label="切换语言 / Switch language / 言語切替">
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          className={`lang-switch-btn${l === lang ? ' is-active' : ''}`}
+          onClick={() => onSelect(l)}
+          aria-pressed={l === lang}
+        >
+          {LANG_LABEL[l]}
+        </button>
+      ))}
+    </div>
   )
+}
+
+function readStoredLang(): Lang {
+  if (typeof window === 'undefined') return 'zh'
+  const stored = window.localStorage.getItem('lang')
+  return stored === 'zh' || stored === 'en' || stored === 'ja' ? stored : 'zh'
 }
 
 export default function App() {
-  const [lang, setLang] = useState<Lang>('zh')
+  const [lang, setLang] = useState<Lang>(readStoredLang)
+
+  useEffect(() => {
+    window.localStorage.setItem('lang', lang)
+  }, [lang])
   const mode = useStore((s) => s.mode)
   const setMode = useStore((s) => s.setMode)
   const worksRef = useRef<HTMLElement>(null)
@@ -186,8 +231,7 @@ export default function App() {
       {/* Hub 底部压暗：场景偏浅时白字对比度不够，只压暗标题/按钮所在的下半屏 */}
       <div className={`hero-gradient${mode === 'hub' ? ' is-visible' : ''}`} aria-hidden="true" />
 
-      {/* 中英切换暂时隐藏，默认中文 */}
-      {/* <LangToggle lang={lang} onToggle={() => setLang((l) => (l === 'en' ? 'zh' : 'en'))} /> */}
+      <LangSwitch lang={lang} onSelect={setLang} />
 
       {/* Hub 装饰：发丝内框 + 四角定位标 + 角标元数据，只在待命态显示 */}
       <div className={`hero-chrome${mode === 'hub' ? ' is-visible' : ''}`} aria-hidden="true">
@@ -198,12 +242,12 @@ export default function App() {
         <span className="hero-mark br">+</span>
         {/* TODO: 换成你自己的姓名/头衔/年份/定位一句话/所在地 */}
         <div className="hero-meta hm-tl">
-          <span className="hm-name">TODO: Your Name</span>
-          <span>TODO: Your Title</span>
+          <span className="hm-name">{HERO_META[lang].name}</span>
+          <span>{HERO_META[lang].title}</span>
         </div>
-        <div className="hero-meta hm-tr">Portfolio — 2026</div>
-        <div className="hero-meta hm-bl">TODO · Tags · Here</div>
-        <div className="hero-meta hm-right">TODO: Based in ...</div>
+        <div className="hero-meta hm-tr">{HERO_META[lang].year}</div>
+        <div className="hero-meta hm-bl">{HERO_META[lang].tags}</div>
+        <div className="hero-meta hm-right">{HERO_META[lang].basedIn}</div>
       </div>
 
       {/* 全屏胶片噪点蒙层（multiply 混合） */}

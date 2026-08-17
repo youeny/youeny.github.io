@@ -53,7 +53,7 @@ export interface WorksLang {
 
 // TODO: 换成你自己的作品集板块与作品。板块数量/id 可自由增减（id 用于 SECTION_COVERS 关联封面图
 // 和 framer layoutId），items 里的 slug 对应 src/content/works/<slug>.md（没有 md 时自动走占位详情）。
-export const WORKS: Record<'zh' | 'en', WorksLang> = {
+export const WORKS: Record<'zh' | 'en' | 'ja', WorksLang> = {
   zh: {
     title: 'Works',
     closeLabel: '返回',
@@ -152,6 +152,57 @@ export const WORKS: Record<'zh' | 'en', WorksLang> = {
         items: [
           { name: 'TODO: Work 1', slug: 'work-6' },
           { name: 'TODO: Work 2', slug: 'work-7' },
+        ],
+      },
+    ],
+  },
+  ja: {
+    title: 'Works',
+    closeLabel: '戻る',
+    openLabel: '詳しく見る',
+    hint: 'スクロールを続ける',
+    awardsLabel: '受賞',
+    visitLabel: 'サイトを見る',
+    detailPlaceholder: '作品の説明',
+    phImageLabel: '画像 / 動画',
+    phButtonLabel: 'リンクボタン',
+    countLabel: (n) => `${n} 件`,
+    sections: [
+      {
+        id: 'section-1',
+        no: '01',
+        title: 'TODO：セクション1のタイトル',
+        tagline: 'TODO：一言説明',
+        items: [
+          { name: 'TODO：作品1', meta: 'TODO：種類', slug: 'work-1' },
+          { name: 'TODO：作品2', meta: 'TODO：種類', slug: 'work-2' },
+        ],
+      },
+      {
+        id: 'section-2',
+        no: '02',
+        title: 'TODO：セクション2のタイトル',
+        tagline: 'TODO：一言説明',
+        items: [
+          { name: 'TODO：作品1', meta: 'TODO：データ/タグ', slug: 'work-3' },
+          { name: 'TODO：作品2', slug: 'work-4' },
+        ],
+      },
+      {
+        id: 'section-3',
+        no: '03',
+        title: 'TODO：セクション3のタイトル',
+        tagline: 'TODO：一言説明',
+        items: [{ name: 'TODO：作品名', meta: 'TODO：説明', link: 'https://example.com/', slug: 'work-5' }],
+      },
+      {
+        id: 'section-4',
+        no: '04',
+        title: 'TODO：セクション4のタイトル',
+        tagline: 'TODO：一言説明',
+        items: [
+          { name: 'TODO：作品1', slug: 'work-6' },
+          { name: 'TODO：作品2', slug: 'work-7' },
         ],
       },
     ],

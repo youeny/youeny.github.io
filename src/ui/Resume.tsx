@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { SOCIAL_ICONS } from './SocialIcons'
 import { FOCUS_POINTS } from '../data/focusPoints'
+import type { Lang } from '../App'
 
 // TODO: 换成你自己的社交主页；id 需对应 SOCIAL_ICONS 里现成的图标（douyin/bilibili/xiaohongshu），
 // 没有匹配平台的话新增一个 Icon 组件到 SocialIcons.tsx 再在这里引用。
@@ -26,7 +27,39 @@ interface ResumeEntry {
 // TODO: 换成你自己的履历。条目数量必须和 data/focusPoints.ts 的 FOCUS_POINTS 长度一致
 // （当前 5 条 ↔ focus-1…5），改条数时两处一起改。entry.logo 需要一张图片时放到
 // public/images/ 下再在这里引用；不需要就整段省略（可选字段）。
-const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = {
+const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
+  zh: {
+    title: 'Résumé',
+    entries: [
+      {
+        period: 'TODO – TODO',
+        place: 'TODO：学校 / 第一段经历',
+        role: 'TODO：学位或职位',
+      },
+      {
+        period: 'TODO – TODO',
+        place: 'TODO：第二段经历',
+        role: 'TODO：职位',
+        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+      },
+      {
+        period: 'TODO – TODO',
+        place: 'TODO：第三段经历',
+        role: 'TODO：职位',
+        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+      },
+      {
+        period: 'TODO – TODO',
+        place: 'TODO：第四段经历',
+        role: 'TODO：职位',
+      },
+      {
+        period: 'TODO – 至今',
+        place: 'TODO：第五段经历',
+        groups: [{ heading: 'TODO：项目名', sub: 'TODO：一句话描述', links: SOCIAL_LINKS }],
+      },
+    ],
+  },
   en: {
     title: 'Résumé',
     entries: [
@@ -59,35 +92,35 @@ const RESUME: Record<'en' | 'zh', { title: string; entries: ResumeEntry[] }> = {
       },
     ],
   },
-  zh: {
+  ja: {
     title: 'Résumé',
     entries: [
       {
         period: 'TODO – TODO',
-        place: 'TODO：学校 / 第一段经历',
-        role: 'TODO：学位或职位',
+        place: 'TODO：学校 / 経歴1',
+        role: 'TODO：学位・役職',
       },
       {
         period: 'TODO – TODO',
-        place: 'TODO：第二段经历',
-        role: 'TODO：职位',
-        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+        place: 'TODO：経歴2',
+        role: 'TODO：役職',
+        points: ['TODO：担当業務', 'TODO：主なクライアント/プロジェクト', 'TODO：担当範囲'],
       },
       {
         period: 'TODO – TODO',
-        place: 'TODO：第三段经历',
-        role: 'TODO：职位',
-        points: ['TODO：做了什么', 'TODO：主要客户/项目', 'TODO：负责范围'],
+        place: 'TODO：経歴3',
+        role: 'TODO：役職',
+        points: ['TODO：担当業務', 'TODO：主なクライアント/プロジェクト', 'TODO：担当範囲'],
       },
       {
         period: 'TODO – TODO',
-        place: 'TODO：第四段经历',
-        role: 'TODO：职位',
+        place: 'TODO：経歴4',
+        role: 'TODO：役職',
       },
       {
-        period: 'TODO – 至今',
-        place: 'TODO：第五段经历',
-        groups: [{ heading: 'TODO：项目名', sub: 'TODO：一句话描述', links: SOCIAL_LINKS }],
+        period: 'TODO – 現在',
+        place: 'TODO：経歴5',
+        groups: [{ heading: 'TODO：プロジェクト名', sub: 'TODO：一言説明', links: SOCIAL_LINKS }],
       },
     ],
   },
@@ -204,7 +237,7 @@ function Entry({ entry, index }: { entry: ResumeEntry; index: number }) {
   )
 }
 
-export default function Resume({ lang }: { lang: 'en' | 'zh' }) {
+export default function Resume({ lang }: { lang: Lang }) {
   const data = RESUME[lang]
   return (
     <section className="resume" lang={lang}>
