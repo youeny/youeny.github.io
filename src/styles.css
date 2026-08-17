@@ -316,8 +316,8 @@ canvas {
   max-width: min(660px, 88vw);
   font-family: 'Cormorant Upright', 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', serif;
   font-weight: 500;
-  font-size: clamp(8px, 1.05vw, 16px);
-  line-height: 1.2;
+  font-size: clamp(14px, 1.3vw, 19px);
+  line-height: 1.4;
   color: var(--ink);
 }
 
@@ -339,7 +339,7 @@ canvas {
 .about[lang='zh'] .about-body {
   font-family: 'Chiron GoRound TC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-weight: 400;
-  font-size: clamp(8.8px, 0.92vw, 12.8px);
+  font-size: clamp(14px, 1.15vw, 18px);
   line-height: 1.7;
   letter-spacing: 0.02em;
 }
@@ -595,7 +595,7 @@ canvas {
 
 .tl-period {
   font-family: 'Helvetica Neue', system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.18em;
   color: rgba(244, 241, 234, 0.72);
   margin-bottom: 0.6em;
@@ -608,7 +608,7 @@ canvas {
 }
 
 .tl-place {
-  font-size: clamp(18px, 2.4vw, 26px);
+  font-size: clamp(21px, 2.7vw, 30px);
   font-weight: 600;
   line-height: 1.25;
   color: var(--ink);
@@ -635,7 +635,7 @@ canvas {
 
 .tl-role {
   margin-top: 0.35em;
-  font-size: 15px;
+  font-size: 17px;
   color: rgba(244, 241, 234, 0.8);
 }
 
@@ -650,8 +650,8 @@ canvas {
 .tl-points li {
   position: relative;
   padding-left: 1.1em;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
   color: rgba(244, 241, 234, 0.95);
 }
 
@@ -671,7 +671,7 @@ canvas {
   align-items: center;
   gap: 0.6em;
   flex-wrap: wrap;
-  font-size: clamp(15px, 1.9vw, 19px);
+  font-size: clamp(17px, 2.1vw, 21px);
   font-weight: 600;
   color: var(--ink);
 }
@@ -694,7 +694,7 @@ canvas {
 }
 
 .tl-group-sub {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   letter-spacing: 0.04em;
   color: var(--muted);
