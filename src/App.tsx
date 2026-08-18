@@ -39,11 +39,10 @@ const COPY: Record<Lang, { title: string; paragraphs: string[] }> = {
   },
 }
 
-// TODO: 头衔/所在地/标签还没定，name 先用 YY（跟 yydrawing/My Tools 的署名一致）
-const HERO_META: Record<Lang, { name: string; title: string; year: string; tags: string; basedIn: string }> = {
-  zh: { name: 'YY', title: 'TODO：头衔', year: 'Portfolio — 2026', tags: 'TODO · 标签 · 这里', basedIn: 'TODO：所在地' },
-  en: { name: 'YY', title: 'TODO: Your Title', year: 'Portfolio — 2026', tags: 'TODO · Tags · Here', basedIn: 'TODO: Based in ...' },
-  ja: { name: 'YY', title: 'TODO：肩書き', year: 'Portfolio — 2026', tags: 'TODO · タグ · ここ', basedIn: 'TODO：拠点' },
+const HERO_META: Record<Lang, { name: string; title: string; year: string; basedIn: string }> = {
+  zh: { name: 'YY', title: '地球online的体验玩家', year: 'Portfolio — 2026', basedIn: '上海 → 东京' },
+  en: { name: 'YY', title: 'Beta tester, Planet Earth', year: 'Portfolio — 2026', basedIn: 'Shanghai → Tokyo' },
+  ja: { name: 'YY', title: '地球オンライン、体験プレイ中', year: 'Portfolio — 2026', basedIn: '上海 → 東京' },
 }
 
 // 界面固定文案（非内容，跟组件走，三语都要有）
@@ -238,13 +237,11 @@ export default function App() {
         <span className="hero-mark tr">+</span>
         <span className="hero-mark bl">+</span>
         <span className="hero-mark br">+</span>
-        {/* TODO: 换成你自己的姓名/头衔/年份/定位一句话/所在地 */}
         <div className="hero-meta hm-tl">
           <span className="hm-name">{HERO_META[lang].name}</span>
           <span>{HERO_META[lang].title}</span>
         </div>
         <div className="hero-meta hm-tr">{HERO_META[lang].year}</div>
-        <div className="hero-meta hm-bl">{HERO_META[lang].tags}</div>
         <div className="hero-meta hm-right">{HERO_META[lang].basedIn}</div>
       </div>
 

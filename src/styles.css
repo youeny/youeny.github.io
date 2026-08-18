@@ -271,10 +271,6 @@ canvas {
   right: calc(var(--m) + 20px);
   text-align: right;
 }
-.hm-bl {
-  bottom: calc(var(--m) + 16px);
-  left: calc(var(--m) + 20px);
-}
 .hm-right {
   top: 50%;
   right: calc(var(--m) + 7px);
