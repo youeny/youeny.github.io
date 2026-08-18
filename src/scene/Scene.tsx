@@ -20,9 +20,9 @@ const NODE_LINE = 0.3 // 节点"终点"参考线：条目顶部到达视口该�
 // 上下渐变背景球（包裹相机），两端颜色可调
 function GradientBackground() {
   // glb 相机视角很窄(~23°)，只看到渐变中间一条；陡度把可见窄带拉伸出完整过渡
-  const top = '#6f906f'
-  const bottom = '#dbd3b5'
-  const steep = 1.4
+  const top = '#4a6b5c'
+  const bottom = '#c9d9c2'
+  const steep = 2.4
 
   const uniforms = useMemo(
     () => ({
