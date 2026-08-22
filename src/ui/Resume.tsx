@@ -98,7 +98,12 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: '',
         place: '抗体，攀登中。',
-        points: ['之前几乎没有抗体研究经验。', '现在从零开始，一步一步往上爬。'],
+        role: '**知行合一：知识与实践本为一体，唯有付诸行动，才能形成真正的理解。**',
+        points: [
+          '从设计到湿实验，我重视将自己的想法真正落地，并通过实验加以验证。',
+          '之前几乎没有抗体研究经验。',
+          '现在从零开始，一步一步往上爬。',
+        ],
       },
     ],
   },
@@ -167,7 +172,9 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: '',
         place: 'Climbing into Antibodies',
+        role: '**Unity of Knowledge and Action: Knowledge and practice are inseparable, and true understanding comes through action.**',
         points: [
+          'From design to wet-lab experiments, I value turning ideas into reality and testing them through experimentation.',
           'I started with almost no experience in antibody research.',
           "Now I'm learning, one step at a time.",
         ],
@@ -239,7 +246,12 @@ const RESUME: Record<Lang, { title: string; entries: ResumeEntry[] }> = {
       {
         period: '',
         place: '抗体、登ってます。',
-        points: ['これまで抗体研究の経験はほぼゼロ。', 'ゼロから、一歩ずつ登っていきます。'],
+        role: '**知行合一：知識と実践は一つであり、行動してこそ本当の理解につながる。**',
+        points: [
+          '設計からウェット実験まで、自分のアイデアを実際に形にし、検証することを大切にしている。',
+          'これまで抗体研究の経験はほぼゼロ。',
+          'ゼロから、一歩ずつ登っていきます。',
+        ],
       },
     ],
   },
